@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>KARKIBUZZ Defence AI Portal</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial;
+  background:black;
+  color:#00ff88;
+}
+
+/* LOADER */
+#loader {
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:22px;
+  z-index:1000;
+}
+
+/* MAIN */
+.main {
+  display:none;
+  background:url('https://images.unsplash.com/photo-1542367592-8849eb950fd8') no-repeat center/cover;
+  min-height:100vh;
+}
+
+.overlay {
+  background:rgba(0,0,0,0.9);
+  min-height:100vh;
+  padding:20px;
+  text-align:center;
+}
+
+.box {
+  background:rgba(0,0,0,0.7);
+  padding:20px;
+  margin:20px auto;
+  width:300px;
+  border-radius:10px;
+  box-shadow:0 0 10px #00ff88;
+}
+
+/* INPUT */
+input, select, button {
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  border:none;
+}
+
+button {
+  background:#00ff88;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* PAGES */
+.page { display:none; }
+.active { display:block; }
+
+/* TERMINAL */
+.terminal {
+  background:black;
+  padding:10px;
+  font-size:14px;
+  text-align:left;
+  height:100px;
+  overflow:auto;
+  border:1px solid #00ff88;
+}
+
+/* CHATBOT */
+.chatbox {
+  position:fixed;
+  bottom:10px;
+  right:10px;
+  width:250px;
+  background:black;
+  border:1px solid #00ff88;
+}
+
+.chatbox-header {
+  background:#00ff88;
+  color:black;
+  padding:5px;
+}
+
+.chatbox-body {
+  height:150px;
+  overflow:auto;
+  padding:5px;
+}
+
+.chatbox input {
+  width:80%;
+}
+
+.jet {
+  font-size:40px;
+  animation:fly 4s linear forwards;
+}
+
+@keyframes fly {
+  from { transform:translateX(-200px); }
+  to { transform:translateX(300px); }
+}
+</style>
+
+<script>
+/* LOADING */
+window.onload = () => {
+ setTimeout(()=>{
+  document.getElementById("loader").style.display="none";
+  document.querySelector(".main").style.display="block";
+ },2000);
+};
+
+/* PAGE SWITCH */
+function nextPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+
+/* TERMINAL AI EFFECT */
+function startAI(){
+ let term = document.getElementById("terminal");
+ let msgs = [
+  "Initializing AI...",
+  "Scanning user data...",
+  "Verifying credentials...",
+  "Access granted."
+ ];
+ let i=0;
+ let interval=setInterval(()=>{
+  term.innerHTML += msgs[i] + "<br>";
+  i++;
+  if(i>=msgs.length) clearInterval(interval);
+ },800);
+}
+
+/* CHATBOT */
+function sendMsg(){
+ let input=document.getElementById("chatInput");
+ let body=document.getElementById("chatBody");
+
+ let user=input.value;
+ body.innerHTML += "<div>> "+user+"</div>";
+
+ let reply="AI: Access restricted.";
+ if(user.toLowerCase().includes("hello")) reply="AI: Welcome to KARKIBUZZ.";
+ if(user.toLowerCase().includes("job")) reply="AI: Recruitment in progress.";
+
+ setTimeout(()=>{
+  body.innerHTML += "<div>"+reply+"</div>";
+  body.scrollTop=body.scrollHeight;
+ },500);
+
+ input.value="";
+}
+
+/* SOUND */
+function playSound(){
+ let audio=new Audio("https://www.soundjay.com/transportation/jet-flyby-01.mp3");
+ audio.play();
+}
+</script>
+
+</head>
+
+<body>
+
+<div id="loader">Initializing Defence AI...</div>
+
+<div class="main">
+<div class="overlay">
+
+<h2>KARKIBUZZ DEFENCE AI PORTAL</h2>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+<div class="box">
+<h3>Candidate Entry</h3>
+<input placeholder="Name">
+<input placeholder="Phone">
+<input placeholder="Address">
+<button onclick="nextPage('page2'); startAI()">Proceed</button>
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+<div class="box">
+<h3>Qualification</h3>
+<select>
+<option>Mechanical</option>
+<option>Computer Science</option>
+<option>Electrical</option>
+<option>Aerospace</option>
+</select>
+<button onclick="nextPage('page3'); playSound()">Submit</button>
+</div>
+
+<div class="terminal" id="terminal"></div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+<div class="box">
+<div class="jet">✈️</div>
+<h3>Submission Successful</h3>
+<p>KARKIBUZZ AI will contact you.</p>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- CHATBOT -->
+<div class="chatbox">
+<div class="chatbox-header">AI Chat</div>
+<div class="chatbox-body" id="chatBody"></div>
+<input id="chatInput">
+<button onclick="sendMsg()">Send</button>
+</div>
+
+</body>
+</html>
