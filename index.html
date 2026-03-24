@@ -1,172 +1,193 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>KARKIBUZZ Defence AI Portal</title>
+<title>KARKIBUZZ Defence AI System</title>
 
 <style>
 body {
-  margin:0;
-  font-family: Arial;
-  background:black;
-  color:#00ff88;
+ margin:0;
+ font-family:monospace;
+ background:black;
+ color:#00ff88;
+ overflow:hidden;
 }
 
 /* LOADER */
 #loader {
-  position:fixed;
-  width:100%;
-  height:100%;
-  background:black;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  font-size:22px;
-  z-index:1000;
+ position:fixed;
+ width:100%;
+ height:100%;
+ background:black;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-size:22px;
+ z-index:1000;
 }
 
 /* MAIN */
 .main {
-  display:none;
-  background:url('https://images.unsplash.com/photo-1542367592-8849eb950fd8') no-repeat center/cover;
-  min-height:100vh;
+ display:none;
+ background:url('https://images.unsplash.com/photo-1523966211575-eb4a01e7dd51') no-repeat center/cover;
+ min-height:100vh;
 }
 
+/* OVERLAY */
 .overlay {
-  background:rgba(0,0,0,0.9);
-  min-height:100vh;
-  padding:20px;
-  text-align:center;
+ background:rgba(0,0,0,0.9);
+ min-height:100vh;
+ padding:20px;
+ text-align:center;
 }
-
-.box {
-  background:rgba(0,0,0,0.7);
-  padding:20px;
-  margin:20px auto;
-  width:300px;
-  border-radius:10px;
-  box-shadow:0 0 10px #00ff88;
-}
-
-/* INPUT */
-input, select, button {
-  width:100%;
-  padding:10px;
-  margin:10px 0;
-  border:none;
-}
-
-button {
-  background:#00ff88;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-/* PAGES */
-.page { display:none; }
-.active { display:block; }
 
 /* TERMINAL */
 .terminal {
-  background:black;
-  padding:10px;
-  font-size:14px;
-  text-align:left;
-  height:100px;
-  overflow:auto;
-  border:1px solid #00ff88;
+ background:black;
+ padding:10px;
+ height:120px;
+ overflow:auto;
+ border:1px solid #00ff88;
+ margin:10px;
+ text-align:left;
 }
 
-/* CHATBOT */
-.chatbox {
-  position:fixed;
-  bottom:10px;
-  right:10px;
-  width:250px;
-  background:black;
-  border:1px solid #00ff88;
+/* LOGIN */
+.box {
+ background:rgba(0,0,0,0.7);
+ padding:20px;
+ margin:20px auto;
+ width:300px;
+ border-radius:10px;
+ box-shadow:0 0 10px #00ff88;
 }
 
-.chatbox-header {
-  background:#00ff88;
-  color:black;
-  padding:5px;
+input, button {
+ width:100%;
+ padding:10px;
+ margin:10px 0;
+ border:none;
 }
 
-.chatbox-body {
-  height:150px;
-  overflow:auto;
-  padding:5px;
+button {
+ background:#00ff88;
+ cursor:pointer;
 }
 
-.chatbox input {
-  width:80%;
+/* DASHBOARD */
+.dashboard { display:none; }
+
+.card {
+ border:1px solid #00ff88;
+ margin:10px;
+ padding:10px;
 }
 
+/* SCAN LINE */
+.scan {
+ height:3px;
+ background:#00ff88;
+ animation:scan 2s infinite;
+}
+@keyframes scan {
+ from {width:0;}
+ to {width:100%;}
+}
+
+/* MAP */
+.map {
+ height:150px;
+ background:radial-gradient(circle, #003300, black);
+ margin:10px;
+}
+
+/* JET */
 .jet {
-  font-size:40px;
-  animation:fly 4s linear forwards;
+ font-size:40px;
+ animation:fly 4s linear forwards;
+}
+@keyframes fly {
+ from {transform:translateX(-200px);}
+ to {transform:translateX(400px);}
 }
 
-@keyframes fly {
-  from { transform:translateX(-200px); }
-  to { transform:translateX(300px); }
+/* CHAT */
+.chatbox {
+ position:fixed;
+ bottom:10px;
+ right:10px;
+ width:250px;
+ background:black;
+ border:1px solid #00ff88;
+}
+.chatbox-body {
+ height:150px;
+ overflow:auto;
+ padding:5px;
+}
+.chatbox-header {
+ background:#00ff88;
+ color:black;
+ padding:5px;
 }
 </style>
 
 <script>
-/* LOADING */
-window.onload = () => {
+/* LOADER */
+window.onload = ()=>{
  setTimeout(()=>{
-  document.getElementById("loader").style.display="none";
-  document.querySelector(".main").style.display="block";
+  loader.style.display="none";
+  main.style.display="block";
+  startTerminal();
  },2000);
 };
 
-/* PAGE SWITCH */
-function nextPage(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
-}
-
-/* TERMINAL AI EFFECT */
-function startAI(){
- let term = document.getElementById("terminal");
- let msgs = [
-  "Initializing AI...",
-  "Scanning user data...",
-  "Verifying credentials...",
-  "Access granted."
+/* TERMINAL */
+function startTerminal(){
+ let term=document.getElementById("terminal");
+ let msgs=[
+  "Booting KARKIBUZZ AI...",
+  "Connecting to satellite...",
+  "Loading defence protocols...",
+  "System ready."
  ];
  let i=0;
- let interval=setInterval(()=>{
-  term.innerHTML += msgs[i] + "<br>";
+ let int=setInterval(()=>{
+  term.innerHTML+=msgs[i]+"<br>";
   i++;
-  if(i>=msgs.length) clearInterval(interval);
+  if(i>=msgs.length) clearInterval(int);
  },800);
 }
 
-/* CHATBOT */
+/* LOGIN */
+function login(){
+ let u=document.getElementById("user").value;
+ let p=document.getElementById("pass").value;
+ if(u && p){
+  document.getElementById("loginPage").style.display="none";
+  document.getElementById("dashboard").style.display="block";
+ }
+}
+
+/* CHAT */
 function sendMsg(){
  let input=document.getElementById("chatInput");
  let body=document.getElementById("chatBody");
+ let msg=input.value;
+ body.innerHTML+="<div>> "+msg+"</div>";
 
- let user=input.value;
- body.innerHTML += "<div>> "+user+"</div>";
-
- let reply="AI: Access restricted.";
- if(user.toLowerCase().includes("hello")) reply="AI: Welcome to KARKIBUZZ.";
- if(user.toLowerCase().includes("job")) reply="AI: Recruitment in progress.";
+ let reply="AI: Access limited.";
+ if(msg.includes("hello")) reply="AI: Welcome Operator.";
+ if(msg.includes("status")) reply="AI: All systems operational.";
 
  setTimeout(()=>{
-  body.innerHTML += "<div>"+reply+"</div>";
-  body.scrollTop=body.scrollHeight;
+  body.innerHTML+="<div>"+reply+"</div>";
  },500);
 
  input.value="";
 }
 
 /* SOUND */
-function playSound(){
+function jetSound(){
  let audio=new Audio("https://www.soundjay.com/transportation/jet-flyby-01.mp3");
  audio.play();
 }
@@ -176,55 +197,44 @@ function playSound(){
 
 <body>
 
-<div id="loader">Initializing Defence AI...</div>
+<div id="loader">Initializing Defence AI System...</div>
 
-<div class="main">
+<div id="main" class="main">
 <div class="overlay">
 
-<h2>KARKIBUZZ DEFENCE AI PORTAL</h2>
+<h2>KARKIBUZZ DEFENCE AI SYSTEM</h2>
 
-<!-- PAGE 1 -->
-<div id="page1" class="page active">
-<div class="box">
-<h3>Candidate Entry</h3>
-<input placeholder="Name">
-<input placeholder="Phone">
-<input placeholder="Address">
-<button onclick="nextPage('page2'); startAI()">Proceed</button>
-</div>
-</div>
+<!-- TERMINAL -->
+<div id="terminal" class="terminal"></div>
 
-<!-- PAGE 2 -->
-<div id="page2" class="page">
-<div class="box">
-<h3>Qualification</h3>
-<select>
-<option>Mechanical</option>
-<option>Computer Science</option>
-<option>Electrical</option>
-<option>Aerospace</option>
-</select>
-<button onclick="nextPage('page3'); playSound()">Submit</button>
+<!-- LOGIN -->
+<div id="loginPage" class="box">
+<h3>Secure Login</h3>
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
 </div>
 
-<div class="terminal" id="terminal"></div>
-</div>
+<!-- DASHBOARD -->
+<div id="dashboard" class="dashboard">
 
-<!-- PAGE 3 -->
-<div id="page3" class="page">
-<div class="box">
+<div class="card">🛰️ Satellite Link: ACTIVE</div>
+<div class="card">📡 Radar: ONLINE</div>
+<div class="card scan"></div>
+
+<div class="map">🗺️ Tactical Map Loading...</div>
+
+<button onclick="jetSound()">Launch Jet</button>
 <div class="jet">✈️</div>
-<h3>Submission Successful</h3>
-<p>KARKIBUZZ AI will contact you.</p>
-</div>
+
 </div>
 
 </div>
 </div>
 
-<!-- CHATBOT -->
+<!-- CHAT -->
 <div class="chatbox">
-<div class="chatbox-header">AI Chat</div>
+<div class="chatbox-header">AI Assistant</div>
 <div class="chatbox-body" id="chatBody"></div>
 <input id="chatInput">
 <button onclick="sendMsg()">Send</button>
